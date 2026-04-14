@@ -1,0 +1,42 @@
+{
+  "version": "3.1",
+  "tasks": [
+    {
+      "label": "qmake",
+      "type": "shell",
+      "command": "qmake",
+      "args": [
+        "${workspaceFolder}/ChatServer.pro", // 客户端改为TcpClient.pro
+        "-spec",
+        "win32-g++",
+        "CONFIG+=release" // 发布版本改为 CONFIG+=release
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "执行qmake，生成编译所需的Makefile文件"
+    },
+    {
+      "label": "编译项目",
+      "type": "shell",
+      "command": "mingw32-make",
+      "args": [
+        "-j20" // 20线程编译，可根据CPU核心数调整
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "dependsOn": "qmake生成Makefile", // 先执行qmake，再编译
+      "problemMatcher": ["$gcc"],
+      "detail": "执行编译，生成可执行文件"
+    },
+    {
+      "label": "清理构建",
+      "type": "shell",
+      "command": "mingw32-make",
+      "args": ["clean"],
+      "problemMatcher": [],
+      "detail": "清理编译生成的临时文件与可执行文件"
+    }
+  ]
+}

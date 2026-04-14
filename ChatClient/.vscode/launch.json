@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试ChatClient", // 客户端改为"调试TcpClient"
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/ChatClient.exe", // 客户端改为TcpClient.exe
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false, // 设为true可弹出独立控制台窗口
+      "miDebuggerPath": "C:/Qt/Tools/mingw1120_64/bin/gdb.exe", // 改为你的Qt自带gdb.exe路径
+      "preLaunchTask": "编译项目", // 调试前自动执行编译
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}
